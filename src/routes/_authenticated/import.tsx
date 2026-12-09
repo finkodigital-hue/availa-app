@@ -108,27 +108,23 @@ function ImportGuide() {
       </div>
       <div className="grid gap-3 sm:grid-cols-3 mt-5">
         <GuideStep icon={FileSpreadsheet} title="1. Export your data">
-          In your previous system, export separate CSV files for staff, clients,
-          services and appointments — look for "Export" or "Download" in its
-          settings or reports area. Keep the original column headings.
+          Download your staff, clients, services and appointments as CSV files.
         </GuideStep>
         <GuideStep icon={CheckCircle2} title="2. Import in order">
-          Start with staff, then clients and services. Import appointments last
-          so Bookzenvo can match each booking to the right records.
+          Add staff, clients and services first. Add appointments last.
         </GuideStep>
         <GuideStep icon={ShieldCheck} title="3. Review, then confirm">
-          We show a preview before saving. Check how each column was matched and
-          correct anything that looks wrong. Imported batches can be reviewed in
-          the history section below; removal may be restricted if records are
-          already in use.
+          Check the preview and column matches before saving.
         </GuideStep>
       </div>
-      <p className="mt-5 rounded-xl bg-secondary/60 px-3 py-2.5 text-xs text-muted-foreground">
-        <span className="font-medium text-foreground">CSV imports:</span> Fresha
-        columns are recognised automatically. Other systems' CSV exports may
-        need manual column matching. Check the preview carefully; not every
-        system includes the same fields in its export.
-      </p>
+      <details className="mt-5 rounded-xl bg-secondary/60 px-3 py-2.5 text-sm text-muted-foreground">
+        <summary className="cursor-pointer font-medium text-foreground">More import guidance</summary>
+        <div className="mt-3 space-y-2 text-xs leading-relaxed">
+          <p>Look for "Export" or "Download" in your previous system's settings or reports. Export separate CSV files and keep the original column headings.</p>
+          <p>Import appointments last so Bookzenvo can match each booking to the right staff, client and service.</p>
+          <p>Fresha columns are recognised automatically. Other systems may need manual matching. Review each preview carefully, then check imported batches in the history section below. Removing a batch may be restricted once its records are in use.</p>
+        </div>
+      </details>
     </section>
   );
 }
