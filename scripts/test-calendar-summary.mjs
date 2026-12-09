@@ -63,8 +63,8 @@ const render = (date, currency = "GBP") =>
 const today = render(now);
 assert.match(today, /Today&#x27;s booked value/);
 assert.match(today, /£389\.00/);
-assert.match(today, /Prices of non-cancelled bookings/);
-assert.match(today, /Daily takings for payments received/);
+assert.doesNotMatch(today, /Prices of non-cancelled bookings/);
+assert.doesNotMatch(today, /Daily takings for payments received/);
 assert.doesNotMatch(today, /revenue|£1,289/);
 assert.match(render(new Date("2026-11-11T12:00Z")), />Booked value</);
 bookings[0].amount_paid_cents = 6500;
@@ -82,11 +82,11 @@ assert.match(
   /Completed[\s\S]*?data-calendar-stat-value="true">1<\/div>/,
 );
 assert.match(statuses, /Estimated unbooked/);
-assert.match(
+assert.doesNotMatch(
   statuses,
   /Breaks, time off and individual hours aren&#x27;t included/,
 );
 assert.match(render(now, "EUR"), /€389\.00/);
 console.log(
-  "11 rendered calendar summary assertions passed; booked prices, actual completed status, selected currency and capacity caveat verified.",
+  "11 rendered calendar summary assertions passed; booked prices, actual completed status, selected currency and compact cards verified.",
 );
