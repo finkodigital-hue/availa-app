@@ -112,6 +112,26 @@ export function NewBookingDialog({
   const [notify, setNotify] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [loadingPrefill, setLoadingPrefill] = useState(false);
+  const [mobileViewport, setMobileViewport] = useState<{ top: number; height: number } | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const viewport = window.visualViewport;
+    const update = () => {
+      setMobileViewport(window.innerWidth < 640
+        ? { top: viewport?.offsetTop ?? 0, height: viewport?.height ?? window.innerHeight }
+        : null);
+    };
+    update();
+    viewport?.addEventListener("resize", update);
+    viewport?.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      viewport?.removeEventListener("resize", update);
+      viewport?.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [open]);
 
   // Custom-only fields
   const [customTitle, setCustomTitle] = useState("");
@@ -469,7 +489,11 @@ export function NewBookingDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent onCloseAutoFocus={onCloseAutoFocus} className="sm:max-w-2xl max-h-[90vh] flex flex-col p-5 sm:p-6 gap-3 overflow-hidden">
+      <DialogContent
+        onCloseAutoFocus={onCloseAutoFocus}
+        className="max-sm:left-0 max-sm:top-0 max-sm:max-h-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-none sm:max-w-2xl max-h-[90vh] flex flex-col p-5 sm:p-6 gap-3 overflow-hidden"
+        style={mobileViewport ? { top: mobileViewport.top, height: mobileViewport.height, maxHeight: mobileViewport.height } : undefined}
+      >
         <DialogHeader className="shrink-0 space-y-1">
           <DialogTitle className="font-display text-xl flex items-center gap-2">
             {isCustom ? (

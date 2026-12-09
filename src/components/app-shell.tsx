@@ -27,7 +27,7 @@ import {
   FlaskConical,
 } from "lucide-react";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -197,10 +197,19 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const access = useWorkspaceAccess();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+  const mobileMenuScrollTop = useRef(0);
   const [calendarFocusMode, setCalendarFocusMode] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [supportOpen, setSupportOpen] = useState(false);
   const [devSwitcherOpen, setDevSwitcherOpen] = useState(false);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      const nav = mobileMenuRef.current?.querySelector("nav");
+      if (nav) nav.scrollTop = mobileMenuScrollTop.current;
+    }
+  }, [mobileOpen]);
 
   // The calendar owns its focus/full-screen state. Keeping that state here as
   // well lets the mobile shell get out of the way completely while someone is
@@ -267,6 +276,11 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav
         className="flex flex-1 flex-col overflow-y-auto px-3 pb-4 [scrollbar-width:thin]"
         aria-label="Workspace navigation"
+        onScroll={(event) => {
+          if (event.currentTarget.closest("[data-mobile-menu]")) {
+            mobileMenuScrollTop.current = event.currentTarget.scrollTop;
+          }
+        }}
       >
         <div className="px-1 pb-2">
           <GlobalSearch />
@@ -286,7 +300,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
             return (
               <section key={group.label} aria-label={group.label}>
-                <h2 className="mb-1.5 px-3 font-sans text-[13px] font-semibold leading-5 tracking-[-0.01em] text-foreground/60">
+                <h2 className="mb-1.5 px-3 font-sans text-sm font-semibold leading-5 tracking-[-0.01em] text-foreground/60 xl:text-[13px]">
                   {group.label}
                 </h2>
                 <div className="space-y-1">
@@ -302,7 +316,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                         onClick={() => setMobileOpen(false)}
                         aria-current={active ? "page" : undefined}
                         className={cn(
-                          "group relative flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-[15px] tracking-[-0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.985]",
+                          "group relative flex min-h-12 items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-[17px] tracking-[-0.01em] xl:min-h-10 xl:text-[15px] transition-[background-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.985]",
                           active
                             ? "bg-foreground/[0.07] font-semibold text-foreground shadow-[inset_0_0_0_1px_rgb(0_0_0/0.025)]"
                             : "font-medium text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground",
@@ -334,7 +348,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             onClick={() => setMobileOpen(false)}
             aria-current={path.startsWith("/help") ? "page" : undefined}
             className={cn(
-              "group relative flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-[15px] font-medium tracking-[-0.01em] transition-[background-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.985]",
+              "group relative flex min-h-12 items-center gap-2.5 rounded-xl px-2.5 py-1.5 text-[17px] font-medium tracking-[-0.01em] xl:min-h-10 xl:text-[15px] transition-[background-color,color,box-shadow,transform] duration-150 ease-out active:scale-[0.985]",
               path.startsWith("/help")
                 ? "bg-foreground/[0.07] font-semibold text-foreground shadow-[inset_0_0_0_1px_rgb(0_0_0/0.025)]"
                 : "text-muted-foreground hover:bg-foreground/[0.045] hover:text-foreground",
@@ -475,6 +489,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           focus restoration for the compact workspace menu. */}
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent
+          ref={mobileMenuRef}
+          data-mobile-menu
           side="left"
           className="workspace-theme w-72 border-r border-border/50 bg-sidebar/95 p-0 shadow-2xl backdrop-blur-2xl xl:hidden [&>button]:right-3 [&>button]:top-3 [&>button]:grid [&>button]:h-11 [&>button]:w-11 [&>button]:place-items-center"
         >
