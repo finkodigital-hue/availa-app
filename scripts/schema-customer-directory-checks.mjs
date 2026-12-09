@@ -44,7 +44,7 @@ export async function checkCustomerDirectory(db) {
         ('${id(101)}','${id(401)}','${id(203)}','${id(301)}','Fictional directory customer',now()-interval '3 days',now()-interval '3 days'+interval '30 minutes','completed',2500),
         ('${id(101)}','${id(401)}','${id(203)}','${id(301)}','Fictional directory customer',now()-interval '2 days',now()-interval '2 days'+interval '30 minutes','completed',2500),
         ('${id(101)}','${id(401)}','${id(203)}','${id(301)}','Fictional directory customer',now()-interval '1 day',now()-interval '1 day'+interval '30 minutes','cancelled',2500),
-        ('${id(101)}','${id(401)}','${id(203)}','${id(301)}','Fictional directory customer',now()+interval '1 day',now()+interval '1 day 30 minutes','confirmed',2500);
+        ('${id(101)}','${id(401)}','${id(203)}','${id(301)}','Fictional directory customer',date_trunc('week',now())+interval '7 days 12 hours',date_trunc('week',now())+interval '7 days 12 hours 30 minutes','confirmed',2500);
     `);
     for (const fn of ["customer_visit_counts", "customer_export_stats"]) {
       for (const n of [1, 3, 4]) {
